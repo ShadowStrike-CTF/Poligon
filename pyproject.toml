@@ -47,3 +47,6 @@ packages = ["src/poligon"]
 pythonpath = ["src"]
 testpaths = ["tests"]
 markers = ["slow: property-based fuzzing (hypothesis)"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["TEMPLATE_GUIDE.md", "CLAUDE.md", "CLAUDE.local.md"]
