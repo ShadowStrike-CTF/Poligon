@@ -26,7 +26,7 @@ from typing import Optional
 from faker import Faker
 
 from poligon._vendor.megdan_schema.encoding import encode_b64, encode_hex
-from poligon.core.flag import generate_flag
+from poligon.core.flag import _flag_prefix, generate_flag
 
 ZIP_NAME = "challenge.zip"
 HISTORY_NAME = "History"            # no extension — exactly like real Chrome
@@ -149,10 +149,6 @@ def _random_url(fake: Faker) -> str:
 def _origin(url: str) -> str:
     scheme, _, rest = url.partition("://")
     return f"{scheme}://{rest.split('/', 1)[0]}/"
-
-
-def _flag_prefix(flag: str) -> str:
-    return flag.split("{", 1)[0]
 
 
 def _plant_urls(fake: Faker, config: TemplateDConfig,

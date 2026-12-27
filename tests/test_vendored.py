@@ -43,9 +43,9 @@ def _vendored_files() -> set[str]:
 def test_vendored_pin_header():
     text = VENDORED_TXT.read_text(encoding="utf-8")
     assert "source: https://github.com/ShadowStrike-CTF/megdan-schema" in text
-    assert "tag: v0.1.0" in text
-    assert "commit: b0f182cc807844f875085d95cce2e56562fdfad3" in text
-    assert megdan_schema.__version__ == "0.1.0"
+    assert "tag: v0.1.1" in text
+    assert "commit: da1c5f214f6a6e913d0ed135b1cac8068dcf1a26" in text
+    assert megdan_schema.__version__ == "0.1.1"
 
 
 def test_vendored_hashes_match():

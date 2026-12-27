@@ -28,6 +28,7 @@ from typing import Optional
 from faker import Faker
 
 from poligon._vendor.megdan_schema.encoding import encode_b64, encode_hex
+from poligon.core.flag import _flag_prefix
 
 ZIP_NAME = "challenge.zip"
 EVENTS_NAME = "events.json"
@@ -128,10 +129,6 @@ def _computer() -> str:
 
 def _logon_id() -> str:
     return f"0x{random.getrandbits(24):x}"
-
-
-def _flag_prefix(flag: str) -> str:
-    return flag.split("{", 1)[0]
 
 
 def _event_data(fake: Faker, event_id: int, user: str,

@@ -19,6 +19,8 @@ from importlib import metadata
 
 from faker import Faker
 
+from poligon.core.flag import _flag_prefix  # noqa: F401  (re-exported)
+
 # Apple stores timestamps as seconds since 2001-01-01 00:00:00 UTC (Cocoa
 # epoch); sms.db message.date counts nanoseconds. NEVER use Unix epoch.
 COCOA_EPOCH = datetime.datetime(2001, 1, 1, tzinfo=datetime.timezone.utc)
@@ -164,10 +166,6 @@ def _make_faker() -> Faker:
 
 def _guid() -> str:
     return str(uuid.UUID(int=random.getrandbits(128), version=4)).upper()
-
-
-def _flag_prefix(flag: str) -> str:
-    return flag.split("{", 1)[0]
 
 
 def _to_cocoa(dt: datetime.datetime) -> float:
