@@ -273,6 +273,13 @@ def test_load_solution_without_hints(tmp_path):
     assert load_solution(tmp_path) == {"flag": "FLAG{x}", "hints": []}
 
 
+def test_flag_prefix_has_one_definition():
+    src = Path(gen_mod.__file__).resolve().parents[1]
+    homes = [p.relative_to(src).as_posix() for p in src.rglob("*.py")
+             if "def _flag_prefix(" in p.read_text(encoding="utf-8")]
+    assert homes == ["core/flag.py"]
+
+
 def test_generate_flag_prefix(tmp_path):
     default = _generate(tmp_path)
     assert re.fullmatch("FLAG" + FLAG_SHAPE, load_solution(

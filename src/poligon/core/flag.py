@@ -18,6 +18,11 @@ def generate_flag(prefix: str = "FLAG") -> str:
     return f"{prefix}{{{'_'.join(groups)}}}"
 
 
+def _flag_prefix(flag: str) -> str:
+    """The part before the brace, e.g. FLAG, for challenge.txt."""
+    return flag.split("{", 1)[0]
+
+
 def store_solution(scenario_dir: Path, flag: str,
                    hints: list[str]) -> Path:
     """Write solution.json to scenario_dir. Returns path.
